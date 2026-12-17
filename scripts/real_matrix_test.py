@@ -26,8 +26,8 @@ import system_test_all
 
 
 DEFAULT_SYNAPSE_IMAGE = (
-    "docker.io/matrixdotorg/synapse:v1.160.0@"
-    "sha256:78de1d10bef02e375f861d1cc99f8bedd9381d4f9083ea8b2c22a053477b205f"
+    "docker.io/matrixdotorg/synapse:v1.167.0@"
+    "sha256:f71842bcef5d2b5e233944500f60ac1e11220425dccb125f8e1212ec25e3138a"
 )
 
 

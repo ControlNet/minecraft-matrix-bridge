@@ -63,7 +63,7 @@ class RealMatrixHelpersTest(TestCase):
         with self.assertRaisesRegex(ValueError, "digest-pinned"):
             real_matrix_test.validate_synapse_image("matrixdotorg/synapse:latest")
         real_matrix_test.validate_synapse_image(
-            "matrixdotorg/synapse:v1.160.0@sha256:" + "a" * 64
+            "matrixdotorg/synapse:v1.167.0@sha256:" + "a" * 64
         )
 
     def test_loader_coordinate_cannot_point_outside_the_run_directory(self):
