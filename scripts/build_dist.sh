@@ -50,7 +50,7 @@ MODERN_26_TASKS=(
 
 # Legacy modules stay on the repo's default wrapper (Gradle 8.8).
 ./gradlew --no-daemon --stacktrace -Pmod_version="${MOD_VERSION}" "${LEGACY_TASKS[@]}"
-# Minecraft 26.x modules use the dedicated Gradle 9.3 launcher and opt into the
+# Minecraft 26.x modules use the dedicated Gradle 9 launcher and opt into the
 # conditional includes in settings.gradle.
 if [[ "${LEGACY_ONLY}" != "true" ]]; then
   ./gradlew-26 --no-daemon --stacktrace -Pmod_version="${MOD_VERSION}" -Pomx_modern_26=true "${MODERN_26_TASKS[@]}"
