@@ -7,6 +7,8 @@ import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionCheck;
+import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.level.storage.LevelResource;
 import net.minecraftforge.event.RegisterCommandsEvent;
 import net.minecraftforge.event.ServerChatEvent;
@@ -15,7 +17,7 @@ import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.server.ServerStartedEvent;
 import net.minecraftforge.event.server.ServerStoppingEvent;
 import net.minecraftforge.event.server.ServerStoppedEvent;
-import net.minecraftforge.common.MinecraftForge;
+import net.minecraftforge.eventbus.api.bus.BusGroup;
 import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 import org.slf4j.Logger;
@@ -24,6 +26,7 @@ import net.minecraftforge.fml.ModList;
 
 import com.mojang.brigadier.arguments.StringArgumentType;
 
+import java.lang.invoke.MethodHandles;
 import java.lang.reflect.Method;
 import java.nio.file.Path;
 import java.time.Instant;
@@ -38,7 +41,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public final class ForgeHooks {
     static void register() {
-        MinecraftForge.EVENT_BUS.register(new ForgeHooks());
+        BusGroup.DEFAULT.register(MethodHandles.lookup(), new ForgeHooks());
     }
 
     static ModContainer getModContainer() {
@@ -152,7 +155,6 @@ public final class ForgeHooks {
         if (settings.enableEventTaps) {
             eventTapManager = new EventTapManager(
                     bridgeService,
-                    MinecraftForge.EVENT_BUS,
                     settings.maxActiveEventTaps,
                     settings.defaultEventThrottleMs
             );
@@ -371,7 +373,7 @@ public final class ForgeHooks {
     @SubscribeEvent
     public void onRegisterCommands(RegisterCommandsEvent event) {
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("matrix")
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                .requires(Commands.hasPermission(new PermissionCheck.Require(Permissions.COMMANDS_GAMEMASTER)))
                 .then(Commands.literal("status").executes(ctx -> {
                     if (bridgeService == null) {
                         ForgeCommandCompat.sendSuccess(ctx.getSource(), Component.literal("MatrixBridge: not initialized."), false);
@@ -466,7 +468,6 @@ public final class ForgeHooks {
                     if (settings.enableEventTaps) {
                         eventTapManager = new EventTapManager(
                                 bridgeService,
-                                MinecraftForge.EVENT_BUS,
                                 settings.maxActiveEventTaps,
                                 settings.defaultEventThrottleMs
                         );
@@ -494,19 +495,19 @@ public final class ForgeHooks {
                 }))
                 .then(Commands.literal("event")
                     .then(Commands.literal("on")
-                        .then(Commands.argument("eventName", StringArgumentType.string())
+                        .then(Commands.argument("eventName", CommandArguments.string())
                             .executes(ctx -> eventOn(ctx.getSource(), StringArgumentType.getString(ctx, "eventName"), "", "once"))
-                            .then(Commands.argument("filter", StringArgumentType.string())
+                            .then(Commands.argument("filter", CommandArguments.string())
                                 .executes(ctx -> eventOn(ctx.getSource(), StringArgumentType.getString(ctx, "eventName"), StringArgumentType.getString(ctx, "filter"), "once"))
-                                .then(Commands.argument("duration", StringArgumentType.string())
+                                .then(Commands.argument("duration", CommandArguments.string())
                                     .executes(ctx -> eventOn(ctx.getSource(), StringArgumentType.getString(ctx, "eventName"), StringArgumentType.getString(ctx, "filter"), StringArgumentType.getString(ctx, "duration")))))))
                     .then(Commands.literal("off")
-                        .then(Commands.argument("eventName", StringArgumentType.string())
+                        .then(Commands.argument("eventName", CommandArguments.string())
                             .executes(ctx -> eventOff(ctx.getSource(), StringArgumentType.getString(ctx, "eventName")))))
                     .then(Commands.literal("list")
                         .executes(ctx -> eventList(ctx.getSource())))
                     .then(Commands.literal("search")
-                        .then(Commands.argument("query", StringArgumentType.string())
+                        .then(Commands.argument("query", CommandArguments.string())
                             .executes(ctx -> eventSearch(ctx.getSource(), StringArgumentType.getString(ctx, "query")))))
                     .then(Commands.literal("help")
                         .executes(ctx -> eventHelp(ctx.getSource()))));

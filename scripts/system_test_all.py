@@ -27,8 +27,12 @@ MODERN_MODULE_EVENT_ALIASES = {
     # subtype; tapping the family exercises the sealed-family path.
     "forge-26.1": "TickEvent.ServerTickEvent",
     "forge-26.2": "TickEvent.ServerTickEvent",
+    "forge-26.3": "TickEvent.ServerTickEvent",
+    "forge-26.4": "TickEvent.ServerTickEvent",
     "neoforge-26.1": "ServerTickEvent.Post",
     "neoforge-26.2": "ServerTickEvent.Post",
+    "neoforge-26.3": "ServerTickEvent.Post",
+    "neoforge-26.4": "ServerTickEvent.Post",
 }
 
 MODULE_EVENT_ALIASES = {

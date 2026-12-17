@@ -177,11 +177,11 @@ class ReleaseMetadataTests(unittest.TestCase):
             self.assertEqual(metadata.fetch_json("https://example.invalid/x"), {"ok": True})
         self.assertEqual(len(calls), 2)
 
-    def test_repository_targets_cover_nine_modules(self):
+    def test_repository_targets_cover_thirteen_modules(self):
         root = Path(__file__).resolve().parents[1]
         targets = metadata.load_targets(root / "scripts/release-targets.json")
-        self.assertEqual(len(targets), 9)
-        self.assertEqual(sum(t["group"] == "modern" for t in targets), 4)
+        self.assertEqual(len(targets), 13)
+        self.assertEqual(sum(t["group"] == "modern" for t in targets), 8)
         for target in targets:
             self.assertTrue((root / target["module"] / "build.gradle").is_file())
 
@@ -233,7 +233,7 @@ class ReleaseMetadataTests(unittest.TestCase):
 
     def test_preflight_checks_configured_modrinth_project(self):
         # Synthetic catalogs keep this wiring test offline.
-        versions = ["1.18", "1.19", "1.20", "1.21", "26.1", "26.2"]
+        versions = ["1.18", "1.19", "1.20", "1.21", "26.1", "26.2", "26.3", "26.4"]
         responses = [{"environment": ["server_only"]},
                      {"versions": [{"id": v, "type": "release"} for v in versions]},
                      [{"version": v, "version_type": "release"} for v in versions]]
@@ -268,7 +268,7 @@ class ReleaseMetadataTests(unittest.TestCase):
     def test_cli_writes_shared_matrix_and_summary(self):
         # Synthetic catalog contains one real-shaped base version per family.
         catalog = [{"id": family, "type": "release"}
-                   for family in ["1.18", "1.19", "1.20", "1.21", "26.1", "26.2"]]
+                   for family in ["1.18", "1.19", "1.20", "1.21", "26.1", "26.2", "26.3", "26.4"]]
         with tempfile.TemporaryDirectory() as directory:
             output, summary, artifact = [Path(directory) / name for name in ["outputs", "summary", "resolved.json"]]
             with patch.dict(os.environ, {"GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}), \
