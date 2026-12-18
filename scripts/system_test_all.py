@@ -32,7 +32,6 @@ MODERN_MODULE_EVENT_ALIASES = {
     "neoforge-26.1": "ServerTickEvent.Post",
     "neoforge-26.2": "ServerTickEvent.Post",
     "neoforge-26.3": "ServerTickEvent.Post",
-    "neoforge-26.4": "ServerTickEvent.Post",
 }
 
 MODULE_EVENT_ALIASES = {

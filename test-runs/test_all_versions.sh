@@ -17,7 +17,7 @@ cd "$(dirname "$0")/.."
 if [[ $# -gt 0 ]]; then
     VERSIONS=("$@")
 else
-    VERSIONS=("forge-1.18" "forge-1.19" "forge-1.20" "forge-1.21" "forge-26.1" "forge-26.2" "forge-26.3" "forge-26.4" "neoforge-1.21" "neoforge-26.1" "neoforge-26.2" "neoforge-26.3" "neoforge-26.4")
+    VERSIONS=("forge-1.18" "forge-1.19" "forge-1.20" "forge-1.21" "forge-26.1" "forge-26.2" "forge-26.3" "forge-26.4" "neoforge-1.21" "neoforge-26.1" "neoforge-26.2" "neoforge-26.3")
 fi
 LOG_DIR="test-runs/logs"
 TIMEOUT_S=600

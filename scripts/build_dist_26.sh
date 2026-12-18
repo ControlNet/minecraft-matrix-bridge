@@ -26,12 +26,11 @@ echo "Building ${MOD_ID} 26.x artifacts for version ${MOD_VERSION}..."
   :neoforge-26.1:build \
   :neoforge-26.2:build \
   :neoforge-26.3:build \
-  :neoforge-26.4:build
 
 rm -rf dist
 mkdir -p dist
 
-for p in forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar forge-26.3/build/libs/*.jar forge-26.4/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar neoforge-26.3/build/libs/*.jar neoforge-26.4/build/libs/*.jar; do
+for p in forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar forge-26.3/build/libs/*.jar forge-26.4/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar neoforge-26.3/build/libs/*.jar; do
   [[ -e "${p}" ]] || continue
   b="$(basename "${p}")"
   # Exclude stale artifacts left by module renames as well as auxiliary jars.
@@ -50,7 +49,6 @@ EXPECTED=(
   "${MOD_ID}-neoforge-26.1.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.2.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.3.x-${MOD_VERSION}.jar"
-  "${MOD_ID}-neoforge-26.4.x-${MOD_VERSION}.jar"
 )
 
 for f in "${EXPECTED[@]}"; do

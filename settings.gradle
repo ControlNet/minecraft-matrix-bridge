@@ -31,7 +31,6 @@ if (include26Line) {
     include 'neoforge-26.1'
     include 'neoforge-26.2'
     include 'neoforge-26.3'
-    include 'neoforge-26.4'
 } else {
     include 'forge-1.18'
     include 'forge-1.19'

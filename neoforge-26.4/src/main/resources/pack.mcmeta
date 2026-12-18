@@ -1,7 +1,0 @@
-{
-  "pack": {
-    "description": "MC Matrix Bridge resources",
-    "min_format": [${pack_format}, 0],
-    "max_format": [${pack_format}, 0]
-  }
-}
