@@ -26,7 +26,7 @@ Bridges chat between a Minecraft server and **one Matrix room** (unencrypted onl
 - **Event Taps**: dynamically subscribe to Forge/NeoForge events and forward them to Matrix for debugging/monitoring.
 
 ## Requirements
-- Java 17 (Forge 1.18–1.20.4), Java 21 (Forge 1.20.5–1.20.6, Forge/NeoForge 1.21.x), or Java 25 (Forge 26.1–26.4, NeoForge 26.1–26.3)
+- Java 17 (Forge 1.18–1.20.4), Java 21 (Forge 1.20.5–1.20.6, Forge/NeoForge 1.21.x), or Java 25 (Forge/NeoForge 26.1–26.4)
 - Minecraft Forge/NeoForge server matching the versions. I only manually test it in popular minor versions, and hopefully it works in other minor versions.
     - 1.18.2
     - 1.19.2
@@ -38,19 +38,19 @@ Bridges chat between a Minecraft server and **one Matrix room** (unencrypted onl
 
 ## Installation
 1. Download the jar or build it locally with `./scripts/build_dist.sh` (all supported versions) or `./scripts/build_dist_26.sh` (26.x only). The generated jars are written to `dist/`.
-2. Drop the jar into your Forge/NeoForge server's `mods/` folder (pick the jar matching your loader and Minecraft release; each of 26.1, 26.2, 26.3 and 26.4 has its own jar, and NeoForge has no 26.4 jar yet).
+2. Drop the jar into your Forge/NeoForge server's `mods/` folder (pick the jar matching your loader and Minecraft release; each of 26.1, 26.2, 26.3 and 26.4 has its own jar).
 3. Start the server once to generate config.
 
 ### Build all versions (creates `dist/`)
 To build jars for all supported Minecraft versions and collect them into `dist/`:
 - `./scripts/build_dist.sh`
 
-`dist/` includes twelve jars: Forge for 1.18.x–1.21.x and 26.1.x–26.4.x; NeoForge for 1.21.x and 26.1.x–26.3.x.
+`dist/` includes thirteen jars: Forge for 1.18.x–1.21.x and 26.1.x–26.4.x; NeoForge for 1.21.x and 26.1.x–26.4.x.
 
 ### Build only the 26.x line
 The 26.x projects use the dedicated Gradle 9 wrapper and are conditionally included by `settings.gradle`.
 
-- Build and collect all seven 26.x jars into `dist/`: `./scripts/build_dist_26.sh`
+- Build and collect all eight 26.x jars into `dist/`: `./scripts/build_dist_26.sh`
 - Build Forge 26.1 only: `./gradlew-26 -Pomx_modern_26=true :forge-26.1:build`
 - Build Forge 26.2 only: `./gradlew-26 -Pomx_modern_26=true :forge-26.2:build`
 - Build Forge 26.3 only: `./gradlew-26 -Pomx_modern_26=true :forge-26.3:build`
@@ -58,6 +58,7 @@ The 26.x projects use the dedicated Gradle 9 wrapper and are conditionally inclu
 - Build NeoForge 26.1 only: `./gradlew-26 -Pomx_modern_26=true :neoforge-26.1:build`
 - Build NeoForge 26.2 only: `./gradlew-26 -Pomx_modern_26=true :neoforge-26.2:build`
 - Build NeoForge 26.3 only: `./gradlew-26 -Pomx_modern_26=true :neoforge-26.3:build`
+- Build NeoForge 26.4 only: `./gradlew-26 -Pomx_modern_26=true :neoforge-26.4:build`
 - On Windows, use `gradlew-26.bat` instead of `./gradlew-26`
 
 `./scripts/build_dist_26.sh` produces:
@@ -68,6 +69,7 @@ The 26.x projects use the dedicated Gradle 9 wrapper and are conditionally inclu
 - `dist/minecraftmatrixbridge-neoforge-26.1.x-<version>.jar`
 - `dist/minecraftmatrixbridge-neoforge-26.2.x-<version>.jar`
 - `dist/minecraftmatrixbridge-neoforge-26.3.x-<version>.jar`
+- `dist/minecraftmatrixbridge-neoforge-26.4.x-<version>.jar`
 - `dist/SHA256SUMS.txt`
 
 ## Configuration

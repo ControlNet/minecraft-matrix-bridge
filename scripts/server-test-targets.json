@@ -46,5 +46,6 @@
   {"module":"neoforge-26.2","minecraft":"26.2","loader":"26.2.0.95","java":25,"artifact":"dist-26"},
   {"module":"forge-26.3","minecraft":"26.3","loader":"26.3-66.1.12","java":25,"artifact":"dist-26"},
   {"module":"neoforge-26.3","minecraft":"26.3","loader":"26.3.0.119","java":25,"artifact":"dist-26"},
-  {"module":"forge-26.4","minecraft":"26.4","loader":"26.4-67.0.6","java":25,"artifact":"dist-26"}
+  {"module":"forge-26.4","minecraft":"26.4","loader":"26.4-67.0.6","java":25,"artifact":"dist-26"},
+  {"module":"neoforge-26.4","minecraft":"26.4","loader":"26.4.0.34-beta","java":25,"artifact":"dist-26"}
 ]

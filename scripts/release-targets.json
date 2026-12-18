@@ -10,5 +10,6 @@
   {"module": "neoforge-26.2", "family": "26.2", "loader": "neoforge", "java": 25, "group": "modern"},
   {"module": "forge-26.3", "family": "26.3", "loader": "forge", "java": 25, "group": "modern"},
   {"module": "neoforge-26.3", "family": "26.3", "loader": "neoforge", "java": 25, "group": "modern"},
-  {"module": "forge-26.4", "family": "26.4", "loader": "forge", "java": 25, "group": "modern"}
+  {"module": "forge-26.4", "family": "26.4", "loader": "forge", "java": 25, "group": "modern"},
+  {"module": "neoforge-26.4", "family": "26.4", "loader": "neoforge", "java": 25, "group": "modern"}
 ]

@@ -177,11 +177,11 @@ class ReleaseMetadataTests(unittest.TestCase):
             self.assertEqual(metadata.fetch_json("https://example.invalid/x"), {"ok": True})
         self.assertEqual(len(calls), 2)
 
-    def test_repository_targets_cover_twelve_modules(self):
+    def test_repository_targets_cover_thirteen_modules(self):
         root = Path(__file__).resolve().parents[1]
         targets = metadata.load_targets(root / "scripts/release-targets.json")
-        self.assertEqual(len(targets), 12)
-        self.assertEqual(sum(t["group"] == "modern" for t in targets), 7)
+        self.assertEqual(len(targets), 13)
+        self.assertEqual(sum(t["group"] == "modern" for t in targets), 8)
         for target in targets:
             self.assertTrue((root / target["module"] / "build.gradle").is_file())
 

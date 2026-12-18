@@ -49,6 +49,7 @@ MODERN_26_TASKS=(
   ":neoforge-26.1:build"
   ":neoforge-26.2:build"
   ":neoforge-26.3:build"
+  ":neoforge-26.4:build"
 )
 
 # Legacy modules stay on the repo's default wrapper (Gradle 8.8).
@@ -62,7 +63,7 @@ fi
 rm -rf dist
 mkdir -p dist
 
-for p in forge-1.18/build/libs/*.jar forge-1.19/build/libs/*.jar forge-1.20/build/libs/*.jar forge-1.21/build/libs/*.jar forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar forge-26.3/build/libs/*.jar forge-26.4/build/libs/*.jar neoforge-1.21/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar neoforge-26.3/build/libs/*.jar; do
+for p in forge-1.18/build/libs/*.jar forge-1.19/build/libs/*.jar forge-1.20/build/libs/*.jar forge-1.21/build/libs/*.jar forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar forge-26.3/build/libs/*.jar forge-26.4/build/libs/*.jar neoforge-1.21/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar neoforge-26.3/build/libs/*.jar neoforge-26.4/build/libs/*.jar; do
   [[ -e "${p}" ]] || continue
   b="$(basename "${p}")"
   # Exclude stale artifacts left by module renames as well as auxiliary jars.
@@ -89,6 +90,7 @@ EXPECTED=(
   "${MOD_ID}-neoforge-26.1.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.2.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.3.x-${MOD_VERSION}.jar"
+  "${MOD_ID}-neoforge-26.4.x-${MOD_VERSION}.jar"
 )
 
 for f in "${EXPECTED[@]}"; do

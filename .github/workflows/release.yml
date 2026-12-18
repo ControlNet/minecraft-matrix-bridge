@@ -245,6 +245,7 @@ jobs:
             "dist/${MOD_ID}-neoforge-26.1.x-${VERSION}.jar" \
             "dist/${MOD_ID}-neoforge-26.2.x-${VERSION}.jar" \
             "dist/${MOD_ID}-neoforge-26.3.x-${VERSION}.jar" \
+            "dist/${MOD_ID}-neoforge-26.4.x-${VERSION}.jar" \
             dist/SHA256SUMS-26.txt
 
   publish-github-release-legacy:

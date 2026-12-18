@@ -200,7 +200,7 @@ class ArtifactTests(unittest.TestCase):
             expected = [family] + [f"{family}.{i}" for i in range(1, counts[family] + 1)]
             result["all"]["include"].append({"module": release["module"], "game_versions": json.dumps(expected)})
         validate_server_coverage(result, targets, exclusions)
-        self.assertEqual(48, len(targets))
+        self.assertEqual(49, len(targets))
         self.assertEqual({("forge-1.20", "1.20.5"), ("forge-1.21", "1.21.2")},
                          {(t["module"], t["minecraft"]) for t in exclusions})
         for target in targets:
