@@ -108,7 +108,7 @@ class RealMatrixHelpersTest(TestCase):
         workflow = (root / ".github/workflows/real-matrix-tests.yml").read_text()
         dev = (root / ".github/workflows/ci-dev.yml").read_text()
 
-        self.assertEqual(49, len(targets))
+        self.assertEqual(51, len(targets))
         self.assertIn("scripts/server-test-targets.json", workflow)
         self.assertIn("fail-fast: false", workflow)
         self.assertIn("python3 scripts/real_matrix_test.py", workflow)
