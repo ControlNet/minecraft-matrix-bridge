@@ -193,14 +193,14 @@ class ArtifactTests(unittest.TestCase):
         self.assertEqual(modules, set(MODULE_EVENT_ALIASES))
         keys = [(t["module"], t["minecraft"]) for t in targets]
         self.assertEqual(len(keys), len(set(keys)))
-        counts = {"1.18": 2, "1.19": 4, "1.20": 6, "1.21": 11, "26.1": 2, "26.2": 0}
+        counts = {"1.18": 2, "1.19": 4, "1.20": 6, "1.21": 11, "26.1": 2, "26.2": 0, "26.3": 0, "26.4": 1}
         result = {"all": {"include": []}}
         for release in releases:
             family = release["family"]
             expected = [family] + [f"{family}.{i}" for i in range(1, counts[family] + 1)]
             result["all"]["include"].append({"module": release["module"], "game_versions": json.dumps(expected)})
         validate_server_coverage(result, targets, exclusions)
-        self.assertEqual(45, len(targets))
+        self.assertEqual(51, len(targets))
         self.assertEqual({("forge-1.20", "1.20.5"), ("forge-1.21", "1.21.2")},
                          {(t["module"], t["minecraft"]) for t in exclusions})
         for target in targets:

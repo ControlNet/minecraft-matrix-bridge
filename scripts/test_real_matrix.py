@@ -63,7 +63,7 @@ class RealMatrixHelpersTest(TestCase):
         with self.assertRaisesRegex(ValueError, "digest-pinned"):
             real_matrix_test.validate_synapse_image("matrixdotorg/synapse:latest")
         real_matrix_test.validate_synapse_image(
-            "matrixdotorg/synapse:v1.160.0@sha256:" + "a" * 64
+            "matrixdotorg/synapse:v1.167.0@sha256:" + "a" * 64
         )
 
     def test_loader_coordinate_cannot_point_outside_the_run_directory(self):
@@ -108,7 +108,7 @@ class RealMatrixHelpersTest(TestCase):
         workflow = (root / ".github/workflows/real-matrix-tests.yml").read_text()
         dev = (root / ".github/workflows/ci-dev.yml").read_text()
 
-        self.assertEqual(45, len(targets))
+        self.assertEqual(51, len(targets))
         self.assertIn("scripts/server-test-targets.json", workflow)
         self.assertIn("fail-fast: false", workflow)
         self.assertIn("python3 scripts/real_matrix_test.py", workflow)

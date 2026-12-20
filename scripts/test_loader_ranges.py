@@ -28,7 +28,8 @@ class LoaderRangeTests(unittest.TestCase):
         # Forge bumps its major version for every Minecraft patch (26.2 -> 65,
         # 26.2.1 -> 66), so a loader upper bound would reject supported patches.
         # The Minecraft range alone bounds the family.
-        for family, minimum, loader in (("26.1", "62.0.9", "62"), ("26.2", "65.1.3", "65")):
+        for family, minimum, loader in (("26.1", "62.0.9", "62"), ("26.2", "65.1.3", "65"),
+                                        ("26.3", "66.1.12", "66"), ("26.4", "67.0.6", "67")):
             source = (ROOT / f"forge-{family}" / "build.gradle").read_text()
             for field, expected in (("forge_version_range", f"[{minimum},)"), ("loader_version_range", f"[{loader},)")):
                 with self.subTest(family=family, field=field):

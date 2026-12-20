@@ -73,7 +73,7 @@ tasks.withType(JavaExec).configureEach {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     compileOnly project(':core')
-    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }
@@ -91,8 +91,8 @@ sourceSets {
 }
 
 dependencies {
-    eventBusTestImplementation 'net.minecraftforge:eventbus:7.0.5'
-    eventBusTestImplementation platform('org.junit:junit-bom:5.10.2')
+    eventBusTestImplementation 'net.minecraftforge:eventbus:7.0.7'
+    eventBusTestImplementation platform('org.junit:junit-bom:5.14.5')
     eventBusTestImplementation 'org.junit.jupiter:junit-jupiter'
     eventBusTestRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

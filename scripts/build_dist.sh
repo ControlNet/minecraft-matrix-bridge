@@ -44,13 +44,17 @@ LEGACY_TASKS+=(
 MODERN_26_TASKS=(
   ":forge-26.1:build"
   ":forge-26.2:build"
+  ":forge-26.3:build"
+  ":forge-26.4:build"
   ":neoforge-26.1:build"
   ":neoforge-26.2:build"
+  ":neoforge-26.3:build"
+  ":neoforge-26.4:build"
 )
 
 # Legacy modules stay on the repo's default wrapper (Gradle 8.8).
 ./gradlew --no-daemon --stacktrace -Pmod_version="${MOD_VERSION}" "${LEGACY_TASKS[@]}"
-# Minecraft 26.x modules use the dedicated Gradle 9.3 launcher and opt into the
+# Minecraft 26.x modules use the dedicated Gradle 9 launcher and opt into the
 # conditional includes in settings.gradle.
 if [[ "${LEGACY_ONLY}" != "true" ]]; then
   ./gradlew-26 --no-daemon --stacktrace -Pmod_version="${MOD_VERSION}" -Pomx_modern_26=true "${MODERN_26_TASKS[@]}"
@@ -59,7 +63,7 @@ fi
 rm -rf dist
 mkdir -p dist
 
-for p in forge-1.18/build/libs/*.jar forge-1.19/build/libs/*.jar forge-1.20/build/libs/*.jar forge-1.21/build/libs/*.jar forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar neoforge-1.21/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar; do
+for p in forge-1.18/build/libs/*.jar forge-1.19/build/libs/*.jar forge-1.20/build/libs/*.jar forge-1.21/build/libs/*.jar forge-26.1/build/libs/*.jar forge-26.2/build/libs/*.jar forge-26.3/build/libs/*.jar forge-26.4/build/libs/*.jar neoforge-1.21/build/libs/*.jar neoforge-26.1/build/libs/*.jar neoforge-26.2/build/libs/*.jar neoforge-26.3/build/libs/*.jar neoforge-26.4/build/libs/*.jar; do
   [[ -e "${p}" ]] || continue
   b="$(basename "${p}")"
   # Exclude stale artifacts left by module renames as well as auxiliary jars.
@@ -80,9 +84,13 @@ EXPECTED=(
   "${MOD_ID}-forge-1.21.x-${MOD_VERSION}.jar"
   "${MOD_ID}-forge-26.1.x-${MOD_VERSION}.jar"
   "${MOD_ID}-forge-26.2.x-${MOD_VERSION}.jar"
+  "${MOD_ID}-forge-26.3.x-${MOD_VERSION}.jar"
+  "${MOD_ID}-forge-26.4.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-1.21.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.1.x-${MOD_VERSION}.jar"
   "${MOD_ID}-neoforge-26.2.x-${MOD_VERSION}.jar"
+  "${MOD_ID}-neoforge-26.3.x-${MOD_VERSION}.jar"
+  "${MOD_ID}-neoforge-26.4.x-${MOD_VERSION}.jar"
 )
 
 for f in "${EXPECTED[@]}"; do

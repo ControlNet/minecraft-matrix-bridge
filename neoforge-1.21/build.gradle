@@ -1,7 +1,7 @@
 plugins {
     id 'eclipse'
     id 'maven-publish'
-    id 'net.neoforged.moddev' version '2.0.139'
+    id 'net.neoforged.moddev' version '2.0.150'
 }
 
 base {
@@ -17,6 +17,8 @@ sourceSets {
     main {
         java {
             srcDir rootProject.file('neoforge-shared/common/src/main/java')
+            srcDir rootProject.file('minecraft-shared/arguments-brigadier/src/main/java')
+            srcDir rootProject.file('neoforge-shared/config-common/src/main/java')
         }
         resources {
             // Include core resources (e.g., assets/* lang files) for dev runs and packaging.
@@ -64,7 +66,7 @@ neoForge {
 
 dependencies {
     compileOnly project(':core')
-    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 }

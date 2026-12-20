@@ -14,7 +14,7 @@ dependencies {
     // Compile against Gson, but do not bundle it; Forge/Minecraft provides it at runtime.
     compileOnly 'com.google.code.gson:gson:2.10.1'
 
-    testImplementation platform('org.junit:junit-bom:5.10.2')
+    testImplementation platform('org.junit:junit-bom:5.14.5')
     testImplementation 'org.junit.jupiter:junit-jupiter'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
 

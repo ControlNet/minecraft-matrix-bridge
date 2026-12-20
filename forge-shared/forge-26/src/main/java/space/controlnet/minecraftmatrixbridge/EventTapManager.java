@@ -1,6 +1,5 @@
 package space.controlnet.minecraftmatrixbridge;
 
-import net.minecraftforge.common.EventBusMigrationHelper;
 import net.minecraftforge.eventbus.api.bus.EventBus;
 import net.minecraftforge.eventbus.api.listener.Priority;
 import net.minecraftforge.eventbus.internal.Event;
@@ -13,12 +12,10 @@ import java.util.function.Consumer;
  * rather than Event subtypes, can be tapped, and each event's own BUS is used.
  */
 public final class EventTapManager extends AbstractEventTapManager<Object> {
-    private final EventBusMigrationHelper eventBus;
     private final ModernEventBus bus = new ModernEventBus(Event.class, EventBus.class, Priority.NORMAL);
 
-    public EventTapManager(BridgeService bridgeService, EventBusMigrationHelper eventBus, int maxActiveTaps, long defaultThrottleMs) {
+    public EventTapManager(BridgeService bridgeService, int maxActiveTaps, long defaultThrottleMs) {
         super(bridgeService, maxActiveTaps, defaultThrottleMs);
-        this.eventBus = eventBus;
     }
 
     @Override
@@ -44,11 +41,6 @@ public final class EventTapManager extends AbstractEventTapManager<Object> {
     @Override
     protected boolean isEventClass(Class<?> eventClass) {
         return bus.isEventClass(eventClass);
-    }
-
-    @Override
-    protected Object getListenerRegistryKey() {
-        return eventBus;
     }
 
     @Override
